@@ -93,34 +93,3 @@ To push this codebase to a new GitHub repository:
    git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
    git push -u origin main
    ```
-
----
-
-## Deployment Strategy
-
-### 1. Deploying the Backend API
-You can host the Express backend on platforms like **Render**, **Railway**, or **Heroku**:
-1. Connect your GitHub repository to the platform.
-2. Set the build commands:
-   - Root Directory: `backend`
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-3. Configure the environment variables in the host dashboard:
-   - `NODE_ENV=production`
-   - `JWT_SECRET=your_production_secure_secret_key`
-   - `MONGO_URI` (Set this to a remote database cluster URL, such as **MongoDB Atlas**)
-   - `PORT=5000` (Most hosts set this dynamically, which the code handles)
-
-### 2. Deploying the Database
-- Create a free cluster on **MongoDB Atlas**.
-- Whitelist the IP addresses of your hosting provider (or set to `0.0.0.0/0` for cloud services like Render).
-- Copy the Connection String and set it as `MONGO_URI` in the backend environment configuration.
-
-### 3. Deploying the Frontend
-You can host the static Vite React app on **Vercel**, **Netlify**, or **GitHub Pages**:
-1. Connect your repository to the hosting platform.
-2. Configure build settings:
-   - Root Directory: `app`
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-3. If you integrate the backend, configure any environment variables for the API host URL (e.g. `VITE_API_URL`) so the frontend makes requests to the deployed backend instead of `localhost`.
